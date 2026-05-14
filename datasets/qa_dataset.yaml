@@ -1,0 +1,53 @@
+# QA Evaluation Dataset
+# Tests LLM on DevOps knowledge questions
+version: "1.0"
+description: "DevOps and infrastructure QA evaluation dataset"
+
+questions:
+  - id: "q001"
+    category: "docker"
+    question: "What is the difference between Docker image and Docker container?"
+    expected_keywords: ["image", "template", "container", "running", "instance"]
+    min_keywords: 3
+
+  - id: "q002"
+    category: "kubernetes"
+    question: "What is a Kubernetes Pod?"
+    expected_keywords: ["pod", "container", "smallest", "unit", "deploy"]
+    min_keywords: 3
+
+  - id: "q003"
+    category: "cicd"
+    question: "What does CI/CD stand for and what is its purpose?"
+    expected_keywords: ["continuous", "integration", "delivery", "deployment", "automat"]
+    min_keywords: 3
+
+  - id: "q004"
+    category: "monitoring"
+    question: "What is the difference between Prometheus and Grafana?"
+    expected_keywords: ["prometheus", "metrics", "collect", "grafana", "visual"]
+    min_keywords: 3
+
+  - id: "q005"
+    category: "linux"
+    question: "What is the purpose of the /etc/hosts file in Linux?"
+    expected_keywords: ["hostname", "ip", "dns", "map", "resolve"]
+    min_keywords: 3
+
+  - id: "q006"
+    category: "docker"
+    question: "What is Docker Compose used for?"
+    expected_keywords: ["multiple", "container", "service", "define", "yaml"]
+    min_keywords: 3
+
+  - id: "q007"
+    category: "kubernetes"
+    question: "What is a Kubernetes Service and why is it needed?"
+    expected_keywords: ["service", "network", "expose", "pod", "access"]
+    min_keywords: 3
+
+  - id: "q008"
+    category: "linux"
+    question: "What does the chmod command do in Linux?"
+    expected_keywords: ["permission", "file", "read", "write", "execute"]
+    min_keywords: 3

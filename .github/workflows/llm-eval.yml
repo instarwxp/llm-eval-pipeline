@@ -1,0 +1,60 @@
+name: LLM Evaluation Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.12'
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install langchain langchain-ollama langchain-core \
+          pytest requests pyyaml rich
+
+    - name: Install Ollama
+      run: |
+        curl -fsSL https://ollama.ai/install.sh | sh
+
+    - name: Pull LLM model
+      run: |
+        ollama pull llama3.2
+
+    - name: Run LLM Evaluation
+      run: |
+        python src/evaluator.py
+
+    - name: Upload evaluation results
+      uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: eval-results
+        path: eval_results.json
+
+    - name: Check pass rate
+      run: |
+        python -c "
+        import json
+        with open('eval_results.json') as f:
+            results = json.load(f)
+        pass_rate = results['pass_rate']
+        print(f'Pass rate: {pass_rate:.0%}')
+        if pass_rate < 0.7:
+            print('FAILED: Pass rate below 70% - blocking deployment')
+            exit(1)
+        else:
+            print('PASSED: Quality gate cleared')
+        "
